@@ -1,7 +1,7 @@
 {
   "id": "template-plataforma-0001",
   "name": "Plataforma 0001 · Arco",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Site de um sistema online: abertura com o celular saindo do arco, recursos com telas ilustrativas, como funciona, planos e contratação lidos da plataforma, contato que abre o WhatsApp e blog.",
   "cover": "preview.png",
   "screenshot": "preview-full.jpg",
@@ -62,12 +62,14 @@
       {
         "id": "jakarta",
         "label": "Plus Jakarta Sans",
-        "family": "'Plus Jakarta Sans'"
+        "display": "'Plus Jakarta Sans', system-ui, sans-serif",
+        "body": "'Plus Jakarta Sans', system-ui, sans-serif"
       },
       {
         "id": "manrope",
         "label": "Manrope",
-        "family": "'Manrope'"
+        "display": "'Manrope', system-ui, sans-serif",
+        "body": "'Manrope', system-ui, sans-serif"
       }
     ]
   },

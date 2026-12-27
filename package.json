@@ -1,6 +1,6 @@
 {
   "name": "template-plataforma-0001",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "type": "module",
   "description": "Template plataforma 0001 Arco: site de um sistema online (recursos, como funciona, contratação, contato e blog), editável no painel, com o @ocahub/kit",

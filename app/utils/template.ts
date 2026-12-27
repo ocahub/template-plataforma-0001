@@ -48,7 +48,7 @@ export function templateThemeVars(theme: Record<string, string> | undefined) {
   const f = manifest.theme.fonts.find(x => x.id === theme?.fonts) ?? manifest.theme.fonts[0]!
   return {
     '--b': p.primary, '--b2': p.primaryDark, '--n': p.dark, '--n2': p.darker, '--o': p.accent, '--on': p.onAccent,
-    '--soft': p.soft, '--ink': p.ink, '--mut': p.muted, '--line': p.line, '--font': f.family
+    '--soft': p.soft, '--ink': p.ink, '--mut': p.muted, '--line': p.line, '--font': f.body
   }
 }
 
