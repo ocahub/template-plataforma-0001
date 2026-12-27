@@ -208,7 +208,7 @@ body { margin: 0; }
 .a-doc-read { border: 1.5px solid var(--line); border-radius: 18px; padding: 18px; display: grid; gap: 12px; }
 .a-doc-read__body { max-height: 280px; overflow-y: auto; font-size: 14px; color: var(--mut); background: var(--soft); border-radius: 12px; padding: 14px 16px; }
 .a-doc-read__body :is(p, ul, ol, h1, h2, h3) { margin: 0 0 8px; font-size: 14px; letter-spacing: 0; line-height: 1.55; }
-.a-error-msg { background: #fdecec; color: #9b1c1c; border-radius: 12px; padding: 12px 14px; font-size: 15px; }
+.a-error-msg { max-width: 640px; margin-inline: auto; text-align: center; background: #fdecec; color: #9b1c1c; border-radius: 12px; padding: 12px 14px; font-size: 15px; }
 .a-ok { background: #e8f5ec; color: #14532d; border-radius: 12px; padding: 12px 14px; font-size: 15px; }
 .a-hint, .a-form__note { font-size: 14px; color: var(--mut); text-align: center; }
 .a-done { max-width: 640px; margin-inline: auto; text-align: center; display: grid; gap: 22px; justify-items: center; }

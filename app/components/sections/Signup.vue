@@ -43,6 +43,7 @@ const adhesion = computed(() => plan.value?.adhesionAmount ?? 0)
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
   const r = await fetch(`${api.value}${path}`, { ...init, headers: { 'Content-Type': 'application/json', ...(init?.headers ?? {}) } })
+    .catch(() => { throw new Error('Não foi possível falar com o sistema agora. Confira sua internet e tente de novo, ou fale com a gente.') })
   const text = await r.text()
   const body = text ? JSON.parse(text) : null
   if (!r.ok) throw new Error(body?.message || 'Não foi possível concluir agora. Tente de novo em instantes.')
