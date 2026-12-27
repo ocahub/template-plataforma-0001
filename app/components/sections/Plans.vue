@@ -6,7 +6,7 @@
 const props = defineProps<{ section: { id: string, props: Record<string, any> } }>()
 const p = computed(() => props.section.props)
 const { editing } = useRhSite()
-interface Plan { id: string, name: string, description: string, monthlyFee: number, adhesionAmount?: number, features: { name: string }[], quotas: Record<string, number>, includedUsers: number, diskQuotaGb: number }
+interface Plan { id: string, name: string, description: string, monthlyFee: number, adhesionAmount?: number, features: { name: string }[], quotas: Record<string, number>, includedUsers: number, diskQuotaGb: number, diskQuotaMb?: number }
 const plans = ref<Plan[]>([])
 const state = ref<'loading' | 'ok' | 'empty'>('loading')
 const brl = (v: number) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
@@ -19,7 +19,8 @@ function items(pl: Plan) {
   }
   out.push(...templatePlanFeatures(pl.features, p.value.names))
   if (pl.includedUsers > 0) out.push(`${pl.includedUsers} ${pl.includedUsers === 1 ? 'usuário' : 'usuários'} no painel`)
-  if (pl.diskQuotaGb > 0) out.push(`${pl.diskQuotaGb} GB para fotos e arquivos`)
+  const mb = pl.diskQuotaMb ?? pl.diskQuotaGb * 1024
+  if (mb > 0) out.push(`${mb < 1024 ? `${mb} MB` : `${(mb / 1024).toLocaleString('pt-BR', { maximumFractionDigits: 1 })} GB`} para fotos e arquivos`)
   return out
 }
 onMounted(async () => {
