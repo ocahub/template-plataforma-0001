@@ -1,0 +1,2080 @@
+{
+  "id": "template-plataforma-0001",
+  "name": "Plataforma 0001 · Arco",
+  "version": "1.0.0",
+  "description": "Site de um sistema online: abertura com o celular saindo do arco, recursos com telas ilustrativas, como funciona, planos e contratação lidos da plataforma, contato que abre o WhatsApp e blog.",
+  "cover": "preview.png",
+  "screenshot": "preview-full.jpg",
+  "modules": [
+    "cloud"
+  ],
+  "groups": [
+    "Topo",
+    "Conteúdo",
+    "Contato"
+  ],
+  "theme": {
+    "palettes": [
+      {
+        "id": "framboesa",
+        "label": "Framboesa e laranja",
+        "primary": "#b11e58",
+        "primaryDark": "#8f1647",
+        "accent": "#f99e25",
+        "onAccent": "#2b0a1b",
+        "dark": "#4c0a33",
+        "darker": "#33061f",
+        "soft": "#fdf1f4",
+        "ink": "#15171a",
+        "muted": "#535861",
+        "line": "#e9e2e5"
+      },
+      {
+        "id": "petroleo",
+        "label": "Petróleo e âmbar",
+        "primary": "#0f6674",
+        "primaryDark": "#0b4e59",
+        "accent": "#f5b43c",
+        "onAccent": "#1f1503",
+        "dark": "#0b3540",
+        "darker": "#07252d",
+        "soft": "#edf6f7",
+        "ink": "#12191b",
+        "muted": "#4f5a5e",
+        "line": "#dde6e8"
+      },
+      {
+        "id": "anil",
+        "label": "Anil e coral",
+        "primary": "#3346b8",
+        "primaryDark": "#26358f",
+        "accent": "#ff8a6b",
+        "onAccent": "#2b0f07",
+        "dark": "#1b2461",
+        "darker": "#111841",
+        "soft": "#f0f2fd",
+        "ink": "#14161f",
+        "muted": "#535868",
+        "line": "#e0e3ee"
+      }
+    ],
+    "fonts": [
+      {
+        "id": "jakarta",
+        "label": "Plus Jakarta Sans",
+        "family": "'Plus Jakarta Sans'"
+      },
+      {
+        "id": "manrope",
+        "label": "Manrope",
+        "family": "'Manrope'"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "type": "header",
+      "label": "Cabeçalho",
+      "group": "Global",
+      "global": true,
+      "description": "Faixa fina, marca, menu, \"Entrar\" e o botão. O link do blog só aparece quando há post no ar.",
+      "skeleton": [
+        "@dark text:1",
+        "logo nav buttons"
+      ],
+      "fields": [
+        {
+          "key": "topbar",
+          "label": "Faixa de cima: esquerda",
+          "type": "text",
+          "optional": true
+        },
+        {
+          "key": "topbarRight",
+          "label": "Faixa de cima: direita",
+          "type": "text",
+          "optional": true
+        },
+        {
+          "key": "logoImage",
+          "label": "Logotipo",
+          "type": "image",
+          "optional": true,
+          "help": "Vazio: o logotipo da loja."
+        },
+        {
+          "key": "logoLight",
+          "label": "Logotipo claro (rodapé escuro)",
+          "type": "image",
+          "optional": true
+        },
+        {
+          "key": "logo",
+          "label": "Nome",
+          "type": "text",
+          "optional": true,
+          "help": "Vazio: o nome da loja."
+        },
+        {
+          "key": "icon",
+          "label": "Ícone da aba do navegador",
+          "type": "image",
+          "optional": true
+        },
+        {
+          "key": "shareImage",
+          "label": "Imagem de compartilhamento",
+          "type": "image",
+          "optional": true,
+          "help": "1200 x 630. A imagem fixa em Loja › SEO tem prioridade."
+        },
+        {
+          "key": "menu",
+          "label": "Menu",
+          "type": "items",
+          "min": 0,
+          "max": 7,
+          "itemTitle": "label",
+          "fields": [
+            {
+              "key": "label",
+              "label": "Texto",
+              "type": "text"
+            },
+            {
+              "key": "link",
+              "label": "Link",
+              "type": "text",
+              "help": "Ex.: /recursos, /recursos#site ou um endereço completo (https://...). Vazio: abre o WhatsApp da empresa."
+            }
+          ],
+          "newItem": {
+            "label": "Nova página",
+            "link": "/"
+          }
+        },
+        {
+          "key": "loginLabel",
+          "label": "Entrar: texto",
+          "type": "text",
+          "optional": true
+        },
+        {
+          "key": "loginLink",
+          "label": "Entrar: link",
+          "type": "text",
+          "optional": true,
+          "help": "Ex.: /recursos, /recursos#site ou um endereço completo (https://...). Vazio: abre o WhatsApp da empresa."
+        },
+        {
+          "key": "button",
+          "label": "Botão",
+          "type": "text",
+          "optional": true,
+          "help": "Vazio: sem botão."
+        },
+        {
+          "key": "link",
+          "label": "Botão: link",
+          "type": "text",
+          "optional": true,
+          "help": "Ex.: /recursos, /recursos#site ou um endereço completo (https://...). Vazio: abre o WhatsApp da empresa."
+        },
+        {
+          "key": "utmSource",
+          "label": "Origem dos links rastreáveis (UTM)",
+          "type": "text",
+          "optional": true,
+          "help": "Ex.: siteempresa. Preenchido, todo link para outro site leva utm_source, utm_medium=site e utm_content."
+        }
+      ]
+    },
+    {
+      "type": "hero",
+      "label": "Abertura",
+      "group": "Topo",
+      "description": "Texto à esquerda e, à direita, a ilustração saindo do arco com o celular na frente.",
+      "skeleton": [
+        "title text buttons | image"
+      ],
+      "fields": [
+        {
+          "key": "eyebrow",
+          "label": "Chamada",
+          "type": "text",
+          "optional": true
+        },
+        {
+          "key": "title",
+          "label": "Título",
+          "type": "text",
+          "help": "Entre *asteriscos* sai na cor de destaque."
+        },
+        {
+          "key": "text",
+          "label": "Texto",
+          "type": "area"
+        },
+        {
+          "key": "button",
+          "label": "Botão",
+          "type": "text",
+          "optional": true,
+          "help": "Vazio: sem botão."
+        },
+        {
+          "key": "link",
+          "label": "Botão: link",
+          "type": "text",
+          "optional": true,
+          "help": "Ex.: /recursos, /recursos#site ou um endereço completo (https://...). Vazio: abre o WhatsApp da empresa."
+        },
+        {
+          "key": "button2",
+          "label": "Segundo botão",
+          "type": "text",
+          "optional": true,
+          "help": "Vazio: sem botão."
+        },
+        {
+          "key": "link2",
+          "label": "Segundo botão: link",
+          "type": "text",
+          "optional": true,
+          "help": "Ex.: /recursos, /recursos#site ou um endereço completo (https://...). Vazio: abre o WhatsApp da empresa."
+        },
+        {
+          "key": "facts",
+          "label": "Destaques",
+          "type": "area",
+          "optional": true,
+          "help": "Um por linha: Texto | ícone (ex.: Agenda da equipe | agenda)."
+        },
+        {
+          "key": "image",
+          "label": "Ilustração (recorte sem fundo)",
+          "type": "image",
+          "optional": true
+        },
+        {
+          "key": "imageAlt",
+          "label": "Descrição da ilustração",
+          "type": "text",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "type": "pagehead",
+      "label": "Topo de página",
+      "group": "Topo",
+      "description": "Título e texto em fundo suave, com o arco e atalhos para as partes da página.",
+      "skeleton": [
+        "title text",
+        "chips:6"
+      ],
+      "fields": [
+        {
+          "key": "title",
+          "label": "Título",
+          "type": "text",
+          "help": "Entre *asteriscos* sai na cor de destaque."
+        },
+        {
+          "key": "text",
+          "label": "Texto",
+          "type": "area",
+          "optional": true
+        },
+        {
+          "key": "button",
+          "label": "Botão",
+          "type": "text",
+          "optional": true,
+          "help": "Vazio: sem botão."
+        },
+        {
+          "key": "link",
+          "label": "Botão: link",
+          "type": "text",
+          "optional": true,
+          "help": "Ex.: /recursos, /recursos#site ou um endereço completo (https://...). Vazio: abre o WhatsApp da empresa."
+        },
+        {
+          "key": "links",
+          "label": "Atalhos",
+          "type": "area",
+          "optional": true,
+          "help": "Um por linha: Texto | #âncora."
+        }
+      ]
+    },
+    {
+      "type": "showcase",
+      "label": "Recursos com foto",
+      "group": "Conteúdo",
+      "description": "Três recursos com foto e um cartão por cima, e uma linha de textos curtos.",
+      "skeleton": [
+        "title text",
+        "cards:3",
+        "items:3"
+      ],
+      "fields": [
+        {
+          "key": "anchor",
+          "label": "Âncora",
+          "type": "text",
+          "optional": true,
+          "help": "Um nome sem espaços (ex.: planos) para links como /#planos."
+        },
+        {
+          "key": "title",
+          "label": "Título",
+          "type": "text",
+          "help": "Entre *asteriscos* sai na cor de destaque."
+        },
+        {
+          "key": "text",
+          "label": "Texto",
+          "type": "area",
+          "optional": true
+        },
+        {
+          "key": "items",
+          "label": "Recursos",
+          "type": "items",
+          "min": 0,
+          "max": 6,
+          "itemTitle": "title",
+          "fields": [
+            {
+              "key": "icon",
+              "label": "Ícone",
+              "type": "select",
+              "options": [
+                {
+                  "value": "site",
+                  "label": "Site (tela)"
+                },
+                {
+                  "value": "seo",
+                  "label": "Busca"
+                },
+                {
+                  "value": "blog",
+                  "label": "Blog"
+                },
+                {
+                  "value": "loja",
+                  "label": "Carrinho"
+                },
+                {
+                  "value": "agenda",
+                  "label": "Agenda"
+                },
+                {
+                  "value": "assinatura",
+                  "label": "Recorrência"
+                },
+                {
+                  "value": "contrato",
+                  "label": "Contrato"
+                },
+                {
+                  "value": "workflow",
+                  "label": "Processo"
+                },
+                {
+                  "value": "social",
+                  "label": "Redes sociais"
+                },
+                {
+                  "value": "dados",
+                  "label": "Gráfico"
+                },
+                {
+                  "value": "ads",
+                  "label": "Anúncio"
+                },
+                {
+                  "value": "pagamento",
+                  "label": "Pagamento"
+                },
+                {
+                  "value": "codigo",
+                  "label": "Código"
+                },
+                {
+                  "value": "grafica",
+                  "label": "Impressora"
+                },
+                {
+                  "value": "rede",
+                  "label": "Rede"
+                },
+                {
+                  "value": "usuario",
+                  "label": "Pessoa (criar)"
+                },
+                {
+                  "value": "enviar",
+                  "label": "Enviar"
+                },
+                {
+                  "value": "predio",
+                  "label": "Prédio"
+                },
+                {
+                  "value": "globo",
+                  "label": "Globo"
+                },
+                {
+                  "value": "casa",
+                  "label": "Casa"
+                },
+                {
+                  "value": "estrela",
+                  "label": "Estrela"
+                },
+                {
+                  "value": "balanca",
+                  "label": "Balança"
+                },
+                {
+                  "value": "raio",
+                  "label": "Raio"
+                },
+                {
+                  "value": "escudo",
+                  "label": "Escudo"
+                },
+                {
+                  "value": "maos",
+                  "label": "Mãos"
+                },
+                {
+                  "value": "pessoas",
+                  "label": "Pessoas"
+                },
+                {
+                  "value": "chat",
+                  "label": "Conversa"
+                },
+                {
+                  "value": "email",
+                  "label": "E-mail"
+                },
+                {
+                  "value": "telefone",
+                  "label": "Telefone"
+                },
+                {
+                  "value": "local",
+                  "label": "Local"
+                },
+                {
+                  "value": "relogio",
+                  "label": "Relógio"
+                },
+                {
+                  "value": "check",
+                  "label": "Certo"
+                },
+                {
+                  "value": "seta",
+                  "label": "Seta"
+                }
+              ]
+            },
+            {
+              "key": "title",
+              "label": "Título",
+              "type": "text"
+            },
+            {
+              "key": "text",
+              "label": "Texto",
+              "type": "area"
+            },
+            {
+              "key": "image",
+              "label": "Foto",
+              "type": "image",
+              "optional": true
+            },
+            {
+              "key": "logo",
+              "label": "Logotipo sobre a foto",
+              "type": "image",
+              "optional": true
+            },
+            {
+              "key": "cardTitle",
+              "label": "Cartão: título",
+              "type": "text",
+              "optional": true
+            },
+            {
+              "key": "cardText",
+              "label": "Cartão: detalhe",
+              "type": "text",
+              "optional": true
+            },
+            {
+              "key": "cardButton",
+              "label": "Cartão: botão",
+              "type": "text",
+              "optional": true,
+              "help": "Vazio: uma chave ligada."
+            }
+          ],
+          "newItem": {
+            "icon": "check",
+            "title": "Novo recurso",
+            "text": "",
+            "image": "",
+            "logo": "",
+            "cardTitle": "",
+            "cardText": "",
+            "cardButton": ""
+          }
+        },
+        {
+          "key": "more",
+          "label": "Textos curtos",
+          "type": "items",
+          "min": 0,
+          "max": 6,
+          "itemTitle": "title",
+          "fields": [
+            {
+              "key": "title",
+              "label": "Título",
+              "type": "text"
+            },
+            {
+              "key": "text",
+              "label": "Texto",
+              "type": "area",
+              "optional": true
+            }
+          ],
+          "newItem": {
+            "title": "Novo item",
+            "text": ""
+          }
+        },
+        {
+          "key": "button",
+          "label": "Botão",
+          "type": "text",
+          "optional": true,
+          "help": "Vazio: sem botão."
+        },
+        {
+          "key": "link",
+          "label": "Botão: link",
+          "type": "text",
+          "optional": true,
+          "help": "Ex.: /recursos, /recursos#site ou um endereço completo (https://...). Vazio: abre o WhatsApp da empresa."
+        }
+      ]
+    },
+    {
+      "type": "steps",
+      "label": "Etapas",
+      "group": "Conteúdo",
+      "description": "Etapas em arcos, ligadas por uma linha.",
+      "skeleton": [
+        "title text",
+        "cards:3"
+      ],
+      "fields": [
+        {
+          "key": "anchor",
+          "label": "Âncora",
+          "type": "text",
+          "optional": true,
+          "help": "Um nome sem espaços (ex.: planos) para links como /#planos."
+        },
+        {
+          "key": "title",
+          "label": "Título",
+          "type": "text",
+          "help": "Entre *asteriscos* sai na cor de destaque."
+        },
+        {
+          "key": "text",
+          "label": "Texto",
+          "type": "area",
+          "optional": true
+        },
+        {
+          "key": "items",
+          "label": "Etapas",
+          "type": "items",
+          "min": 0,
+          "max": 6,
+          "itemTitle": "title",
+          "fields": [
+            {
+              "key": "icon",
+              "label": "Ícone",
+              "type": "select",
+              "options": [
+                {
+                  "value": "site",
+                  "label": "Site (tela)"
+                },
+                {
+                  "value": "seo",
+                  "label": "Busca"
+                },
+                {
+                  "value": "blog",
+                  "label": "Blog"
+                },
+                {
+                  "value": "loja",
+                  "label": "Carrinho"
+                },
+                {
+                  "value": "agenda",
+                  "label": "Agenda"
+                },
+                {
+                  "value": "assinatura",
+                  "label": "Recorrência"
+                },
+                {
+                  "value": "contrato",
+                  "label": "Contrato"
+                },
+                {
+                  "value": "workflow",
+                  "label": "Processo"
+                },
+                {
+                  "value": "social",
+                  "label": "Redes sociais"
+                },
+                {
+                  "value": "dados",
+                  "label": "Gráfico"
+                },
+                {
+                  "value": "ads",
+                  "label": "Anúncio"
+                },
+                {
+                  "value": "pagamento",
+                  "label": "Pagamento"
+                },
+                {
+                  "value": "codigo",
+                  "label": "Código"
+                },
+                {
+                  "value": "grafica",
+                  "label": "Impressora"
+                },
+                {
+                  "value": "rede",
+                  "label": "Rede"
+                },
+                {
+                  "value": "usuario",
+                  "label": "Pessoa (criar)"
+                },
+                {
+                  "value": "enviar",
+                  "label": "Enviar"
+                },
+                {
+                  "value": "predio",
+                  "label": "Prédio"
+                },
+                {
+                  "value": "globo",
+                  "label": "Globo"
+                },
+                {
+                  "value": "casa",
+                  "label": "Casa"
+                },
+                {
+                  "value": "estrela",
+                  "label": "Estrela"
+                },
+                {
+                  "value": "balanca",
+                  "label": "Balança"
+                },
+                {
+                  "value": "raio",
+                  "label": "Raio"
+                },
+                {
+                  "value": "escudo",
+                  "label": "Escudo"
+                },
+                {
+                  "value": "maos",
+                  "label": "Mãos"
+                },
+                {
+                  "value": "pessoas",
+                  "label": "Pessoas"
+                },
+                {
+                  "value": "chat",
+                  "label": "Conversa"
+                },
+                {
+                  "value": "email",
+                  "label": "E-mail"
+                },
+                {
+                  "value": "telefone",
+                  "label": "Telefone"
+                },
+                {
+                  "value": "local",
+                  "label": "Local"
+                },
+                {
+                  "value": "relogio",
+                  "label": "Relógio"
+                },
+                {
+                  "value": "check",
+                  "label": "Certo"
+                },
+                {
+                  "value": "seta",
+                  "label": "Seta"
+                }
+              ]
+            },
+            {
+              "key": "title",
+              "label": "Título",
+              "type": "text"
+            },
+            {
+              "key": "text",
+              "label": "Texto",
+              "type": "area",
+              "optional": true
+            }
+          ],
+          "newItem": {
+            "icon": "check",
+            "title": "Novo item",
+            "text": ""
+          }
+        },
+        {
+          "key": "button",
+          "label": "Botão",
+          "type": "text",
+          "optional": true,
+          "help": "Vazio: sem botão."
+        },
+        {
+          "key": "link",
+          "label": "Botão: link",
+          "type": "text",
+          "optional": true,
+          "help": "Ex.: /recursos, /recursos#site ou um endereço completo (https://...). Vazio: abre o WhatsApp da empresa."
+        }
+      ]
+    },
+    {
+      "type": "feature",
+      "label": "Recurso em detalhe",
+      "group": "Conteúdo",
+      "description": "Título, texto e a lista do que o recurso faz, ao lado de uma tela ilustrativa ou foto.",
+      "skeleton": [
+        "title text items:4 | image"
+      ],
+      "fields": [
+        {
+          "key": "anchor",
+          "label": "Âncora",
+          "type": "text",
+          "optional": true,
+          "help": "Um nome sem espaços (ex.: planos) para links como /#planos."
+        },
+        {
+          "key": "title",
+          "label": "Título",
+          "type": "text",
+          "help": "Entre *asteriscos* sai na cor de destaque."
+        },
+        {
+          "key": "text",
+          "label": "Texto",
+          "type": "area",
+          "optional": true
+        },
+        {
+          "key": "items",
+          "label": "O que ele faz",
+          "type": "items",
+          "min": 0,
+          "max": 12,
+          "itemTitle": "title",
+          "fields": [
+            {
+              "key": "title",
+              "label": "Título",
+              "type": "text"
+            },
+            {
+              "key": "text",
+              "label": "Texto",
+              "type": "area",
+              "optional": true
+            }
+          ],
+          "newItem": {
+            "title": "Novo item",
+            "text": ""
+          }
+        },
+        {
+          "key": "visual",
+          "label": "Ilustração",
+          "type": "select",
+          "options": [
+            {
+              "value": "site",
+              "label": "Busca no site"
+            },
+            {
+              "value": "imovel",
+              "label": "Cadastro de imóvel"
+            },
+            {
+              "value": "condominio",
+              "label": "Condomínio e unidades"
+            },
+            {
+              "value": "leads",
+              "label": "Lista de contatos"
+            },
+            {
+              "value": "agenda",
+              "label": "Agendar visita"
+            },
+            {
+              "value": "equipe",
+              "label": "Equipe"
+            },
+            {
+              "value": "pessoas",
+              "label": "Pessoas"
+            },
+            {
+              "value": "portal",
+              "label": "Portais"
+            },
+            {
+              "value": "dados",
+              "label": "Medição"
+            },
+            {
+              "value": "conta",
+              "label": "Criar a conta"
+            }
+          ]
+        },
+        {
+          "key": "image",
+          "label": "Foto no lugar da ilustração",
+          "type": "image",
+          "optional": true
+        },
+        {
+          "key": "side",
+          "label": "Lado da ilustração",
+          "type": "select",
+          "options": [
+            {
+              "value": "direita",
+              "label": "Direita"
+            },
+            {
+              "value": "esquerda",
+              "label": "Esquerda"
+            }
+          ]
+        },
+        {
+          "key": "button",
+          "label": "Botão",
+          "type": "text",
+          "optional": true,
+          "help": "Vazio: sem botão."
+        },
+        {
+          "key": "link",
+          "label": "Botão: link",
+          "type": "text",
+          "optional": true,
+          "help": "Ex.: /recursos, /recursos#site ou um endereço completo (https://...). Vazio: abre o WhatsApp da empresa."
+        }
+      ]
+    },
+    {
+      "type": "columns",
+      "label": "Colunas com ícone",
+      "group": "Conteúdo",
+      "description": "Textos curtos com ícone.",
+      "skeleton": [
+        "title text",
+        "items:3"
+      ],
+      "fields": [
+        {
+          "key": "anchor",
+          "label": "Âncora",
+          "type": "text",
+          "optional": true,
+          "help": "Um nome sem espaços (ex.: planos) para links como /#planos."
+        },
+        {
+          "key": "title",
+          "label": "Título",
+          "type": "text",
+          "help": "Entre *asteriscos* sai na cor de destaque."
+        },
+        {
+          "key": "text",
+          "label": "Texto",
+          "type": "area",
+          "optional": true
+        },
+        {
+          "key": "items",
+          "label": "Itens",
+          "type": "items",
+          "min": 0,
+          "max": 9,
+          "itemTitle": "title",
+          "fields": [
+            {
+              "key": "icon",
+              "label": "Ícone",
+              "type": "select",
+              "options": [
+                {
+                  "value": "site",
+                  "label": "Site (tela)"
+                },
+                {
+                  "value": "seo",
+                  "label": "Busca"
+                },
+                {
+                  "value": "blog",
+                  "label": "Blog"
+                },
+                {
+                  "value": "loja",
+                  "label": "Carrinho"
+                },
+                {
+                  "value": "agenda",
+                  "label": "Agenda"
+                },
+                {
+                  "value": "assinatura",
+                  "label": "Recorrência"
+                },
+                {
+                  "value": "contrato",
+                  "label": "Contrato"
+                },
+                {
+                  "value": "workflow",
+                  "label": "Processo"
+                },
+                {
+                  "value": "social",
+                  "label": "Redes sociais"
+                },
+                {
+                  "value": "dados",
+                  "label": "Gráfico"
+                },
+                {
+                  "value": "ads",
+                  "label": "Anúncio"
+                },
+                {
+                  "value": "pagamento",
+                  "label": "Pagamento"
+                },
+                {
+                  "value": "codigo",
+                  "label": "Código"
+                },
+                {
+                  "value": "grafica",
+                  "label": "Impressora"
+                },
+                {
+                  "value": "rede",
+                  "label": "Rede"
+                },
+                {
+                  "value": "usuario",
+                  "label": "Pessoa (criar)"
+                },
+                {
+                  "value": "enviar",
+                  "label": "Enviar"
+                },
+                {
+                  "value": "predio",
+                  "label": "Prédio"
+                },
+                {
+                  "value": "globo",
+                  "label": "Globo"
+                },
+                {
+                  "value": "casa",
+                  "label": "Casa"
+                },
+                {
+                  "value": "estrela",
+                  "label": "Estrela"
+                },
+                {
+                  "value": "balanca",
+                  "label": "Balança"
+                },
+                {
+                  "value": "raio",
+                  "label": "Raio"
+                },
+                {
+                  "value": "escudo",
+                  "label": "Escudo"
+                },
+                {
+                  "value": "maos",
+                  "label": "Mãos"
+                },
+                {
+                  "value": "pessoas",
+                  "label": "Pessoas"
+                },
+                {
+                  "value": "chat",
+                  "label": "Conversa"
+                },
+                {
+                  "value": "email",
+                  "label": "E-mail"
+                },
+                {
+                  "value": "telefone",
+                  "label": "Telefone"
+                },
+                {
+                  "value": "local",
+                  "label": "Local"
+                },
+                {
+                  "value": "relogio",
+                  "label": "Relógio"
+                },
+                {
+                  "value": "check",
+                  "label": "Certo"
+                },
+                {
+                  "value": "seta",
+                  "label": "Seta"
+                }
+              ]
+            },
+            {
+              "key": "title",
+              "label": "Título",
+              "type": "text"
+            },
+            {
+              "key": "text",
+              "label": "Texto",
+              "type": "area",
+              "optional": true
+            }
+          ],
+          "newItem": {
+            "icon": "check",
+            "title": "Novo item",
+            "text": ""
+          }
+        },
+        {
+          "key": "tone",
+          "label": "Fundo",
+          "type": "select",
+          "options": [
+            {
+              "value": "claro",
+              "label": "Suave"
+            },
+            {
+              "value": "branco",
+              "label": "Branco"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "network",
+      "label": "Destaque com foto",
+      "group": "Conteúdo",
+      "description": "Texto na cor da marca e uma foto com logotipo.",
+      "skeleton": [
+        "@dark title text button | image"
+      ],
+      "fields": [
+        {
+          "key": "anchor",
+          "label": "Âncora",
+          "type": "text",
+          "optional": true,
+          "help": "Um nome sem espaços (ex.: planos) para links como /#planos."
+        },
+        {
+          "key": "title",
+          "label": "Título",
+          "type": "text",
+          "help": "Entre *asteriscos* sai na cor de destaque."
+        },
+        {
+          "key": "text",
+          "label": "Texto",
+          "type": "area"
+        },
+        {
+          "key": "button",
+          "label": "Botão",
+          "type": "text",
+          "optional": true,
+          "help": "Vazio: sem botão."
+        },
+        {
+          "key": "link",
+          "label": "Botão: link",
+          "type": "text",
+          "optional": true,
+          "help": "Ex.: /recursos, /recursos#site ou um endereço completo (https://...). Vazio: abre o WhatsApp da empresa."
+        },
+        {
+          "key": "image",
+          "label": "Foto",
+          "type": "image",
+          "optional": true
+        },
+        {
+          "key": "logo",
+          "label": "Logotipo sobre a foto",
+          "type": "image",
+          "optional": true
+        },
+        {
+          "key": "caption",
+          "label": "Legenda",
+          "type": "text",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "type": "faq",
+      "label": "Perguntas frequentes",
+      "group": "Conteúdo",
+      "description": "Perguntas que abrem e fecham.",
+      "skeleton": [
+        "title | items:4"
+      ],
+      "fields": [
+        {
+          "key": "anchor",
+          "label": "Âncora",
+          "type": "text",
+          "optional": true,
+          "help": "Um nome sem espaços (ex.: planos) para links como /#planos."
+        },
+        {
+          "key": "title",
+          "label": "Título",
+          "type": "text",
+          "help": "Entre *asteriscos* sai na cor de destaque."
+        },
+        {
+          "key": "text",
+          "label": "Texto",
+          "type": "area",
+          "optional": true
+        },
+        {
+          "key": "items",
+          "label": "Perguntas",
+          "type": "items",
+          "min": 0,
+          "max": 20,
+          "itemTitle": "q",
+          "fields": [
+            {
+              "key": "q",
+              "label": "Pergunta",
+              "type": "text"
+            },
+            {
+              "key": "a",
+              "label": "Resposta",
+              "type": "area"
+            }
+          ],
+          "newItem": {
+            "q": "Nova pergunta",
+            "a": ""
+          }
+        }
+      ]
+    },
+    {
+      "type": "posts",
+      "label": "Últimas do blog",
+      "group": "Conteúdo",
+      "description": "Os três posts mais novos. Sem post no ar, a seção não aparece.",
+      "skeleton": [
+        "title text",
+        "cards:3"
+      ],
+      "fields": [
+        {
+          "key": "title",
+          "label": "Título",
+          "type": "text",
+          "help": "Entre *asteriscos* sai na cor de destaque."
+        },
+        {
+          "key": "text",
+          "label": "Texto",
+          "type": "area",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "type": "plans",
+      "label": "Planos",
+      "group": "Contato",
+      "description": "Os planos publicados na plataforma, com o preço e o que inclui.",
+      "skeleton": [
+        "title text",
+        "cards:2"
+      ],
+      "fields": [
+        {
+          "key": "anchor",
+          "label": "Âncora",
+          "type": "text",
+          "optional": true,
+          "help": "Um nome sem espaços (ex.: planos) para links como /#planos."
+        },
+        {
+          "key": "title",
+          "label": "Título",
+          "type": "text",
+          "help": "Entre *asteriscos* sai na cor de destaque."
+        },
+        {
+          "key": "text",
+          "label": "Texto",
+          "type": "area",
+          "optional": true
+        },
+        {
+          "key": "apiBase",
+          "label": "Endereço da API da plataforma",
+          "type": "text",
+          "help": "Ex.: https://api.ocahub.com.br/core. Os planos, os contratos e o cadastro vêm dela."
+        },
+        {
+          "key": "module",
+          "label": "Módulo",
+          "type": "text",
+          "help": "O endereço do módulo (ex.: imobiliaria)."
+        },
+        {
+          "key": "signup",
+          "label": "Página de contratação",
+          "type": "text",
+          "optional": true,
+          "help": "Ex.: /contrate"
+        },
+        {
+          "key": "names",
+          "label": "Recursos do plano: nomes no site",
+          "type": "area",
+          "optional": true,
+          "help": "Um por linha: Nome no plano | Nome no site. Sem a segunda parte, o recurso não aparece."
+        },
+        {
+          "key": "emptyText",
+          "label": "Sem plano publicado: texto",
+          "type": "area"
+        },
+        {
+          "key": "emptyLink",
+          "label": "Sem plano publicado: link do botão",
+          "type": "text",
+          "optional": true,
+          "help": "Ex.: /recursos, /recursos#site ou um endereço completo (https://...). Vazio: abre o WhatsApp da empresa."
+        }
+      ]
+    },
+    {
+      "type": "signup",
+      "label": "Contratação",
+      "group": "Contato",
+      "description": "Escolha do plano, dados, contrato para aceitar e, se houver adesão, o pagamento.",
+      "skeleton": [
+        "title text",
+        "chips:4",
+        "cards:2"
+      ],
+      "fields": [
+        {
+          "key": "anchor",
+          "label": "Âncora",
+          "type": "text",
+          "optional": true,
+          "help": "Um nome sem espaços (ex.: planos) para links como /#planos."
+        },
+        {
+          "key": "title",
+          "label": "Título",
+          "type": "text",
+          "help": "Entre *asteriscos* sai na cor de destaque."
+        },
+        {
+          "key": "text",
+          "label": "Texto",
+          "type": "area",
+          "optional": true
+        },
+        {
+          "key": "apiBase",
+          "label": "Endereço da API da plataforma",
+          "type": "text",
+          "help": "Ex.: https://api.ocahub.com.br/core. Os planos, os contratos e o cadastro vêm dela."
+        },
+        {
+          "key": "names",
+          "label": "Recursos do plano: nomes no site",
+          "type": "area",
+          "optional": true,
+          "help": "Um por linha: Nome no plano | Nome no site. Sem a segunda parte, o recurso não aparece."
+        },
+        {
+          "key": "modules",
+          "label": "Módulos mostrados",
+          "type": "area",
+          "optional": true,
+          "help": "O endereço de cada módulo, um por linha. Vazio: todos."
+        },
+        {
+          "key": "doneTitle",
+          "label": "Título do fim",
+          "type": "text"
+        },
+        {
+          "key": "paidText",
+          "label": "Texto ao voltar do pagamento",
+          "type": "area"
+        },
+        {
+          "key": "doneText",
+          "label": "Texto do plano sem adesão",
+          "type": "area"
+        },
+        {
+          "key": "button",
+          "label": "Botão",
+          "type": "text",
+          "optional": true,
+          "help": "Vazio: sem botão."
+        },
+        {
+          "key": "link",
+          "label": "Botão: link",
+          "type": "text",
+          "optional": true,
+          "help": "Ex.: /recursos, /recursos#site ou um endereço completo (https://...). Vazio: abre o WhatsApp da empresa."
+        },
+        {
+          "key": "emptyText",
+          "label": "Sem plano publicado: texto",
+          "type": "area"
+        },
+        {
+          "key": "emptyLink",
+          "label": "Sem plano publicado: link do botão",
+          "type": "text",
+          "optional": true,
+          "help": "Ex.: /recursos, /recursos#site ou um endereço completo (https://...). Vazio: abre o WhatsApp da empresa."
+        }
+      ]
+    },
+    {
+      "type": "contact",
+      "label": "Fale conosco",
+      "group": "Contato",
+      "description": "Os canais (de Loja › Contatos do site) e o formulário que abre o WhatsApp ou o e-mail.",
+      "skeleton": [
+        "title text items:3 | form"
+      ],
+      "fields": [
+        {
+          "key": "title",
+          "label": "Título",
+          "type": "text",
+          "help": "Entre *asteriscos* sai na cor de destaque."
+        },
+        {
+          "key": "text",
+          "label": "Texto",
+          "type": "area",
+          "optional": true
+        },
+        {
+          "key": "message",
+          "label": "Mensagem do WhatsApp",
+          "type": "area",
+          "optional": true
+        },
+        {
+          "key": "supportTitle",
+          "label": "Já é cliente: título",
+          "type": "text",
+          "optional": true
+        },
+        {
+          "key": "supportText",
+          "label": "Já é cliente: texto do link",
+          "type": "text",
+          "optional": true
+        },
+        {
+          "key": "supportLink",
+          "label": "Já é cliente: link",
+          "type": "text",
+          "optional": true,
+          "help": "Ex.: /recursos, /recursos#site ou um endereço completo (https://...). Vazio: abre o WhatsApp da empresa."
+        },
+        {
+          "key": "formTitle",
+          "label": "Formulário: título",
+          "type": "text"
+        },
+        {
+          "key": "formTopicsLabel",
+          "label": "Formulário: rótulo dos assuntos",
+          "type": "text",
+          "optional": true
+        },
+        {
+          "key": "formTopics",
+          "label": "Formulário: assuntos",
+          "type": "area",
+          "optional": true,
+          "help": "Um por linha."
+        },
+        {
+          "key": "formSegments",
+          "label": "Formulário: segmentos",
+          "type": "area",
+          "optional": true,
+          "help": "Um por linha."
+        },
+        {
+          "key": "formIntro",
+          "label": "Formulário: começo da mensagem",
+          "type": "text",
+          "optional": true
+        },
+        {
+          "key": "formConsent",
+          "label": "Formulário: aceite",
+          "type": "area"
+        },
+        {
+          "key": "formButton",
+          "label": "Formulário: botão",
+          "type": "text"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "label": "Texto corrido",
+      "group": "Conteúdo",
+      "description": "Título e parágrafos.",
+      "skeleton": [
+        "title text:6"
+      ],
+      "fields": [
+        {
+          "key": "anchor",
+          "label": "Âncora",
+          "type": "text",
+          "optional": true,
+          "help": "Um nome sem espaços (ex.: planos) para links como /#planos."
+        },
+        {
+          "key": "title",
+          "label": "Título",
+          "type": "text",
+          "help": "Entre *asteriscos* sai na cor de destaque."
+        },
+        {
+          "key": "text",
+          "label": "Texto",
+          "type": "area"
+        }
+      ]
+    },
+    {
+      "type": "document",
+      "label": "Documento (contrato)",
+      "group": "Conteúdo",
+      "description": "O texto em vigor de um contrato da empresa: privacidade, termos.",
+      "skeleton": [
+        "title text:8"
+      ],
+      "fields": [
+        {
+          "key": "anchor",
+          "label": "Âncora",
+          "type": "text",
+          "optional": true,
+          "help": "Um nome sem espaços (ex.: planos) para links como /#planos."
+        },
+        {
+          "key": "contract",
+          "label": "Contrato",
+          "type": "contract",
+          "help": "Os contratos com versão publicada. Escolher um publica o texto dele no site."
+        },
+        {
+          "key": "title",
+          "label": "Título",
+          "type": "text",
+          "optional": true
+        },
+        {
+          "key": "version",
+          "label": "Versão no pé",
+          "type": "select",
+          "options": [
+            {
+              "value": "sim",
+              "label": "Mostrar a versão e a data"
+            },
+            {
+              "value": "nao",
+              "label": "Esconder"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "footer",
+      "label": "Rodapé",
+      "group": "Global",
+      "global": true,
+      "description": "Chamada final com a ilustração, colunas de links, contatos e a linha legal.",
+      "skeleton": [
+        "@dark image title button",
+        "logo | links:4 | links:4"
+      ],
+      "fields": [
+        {
+          "key": "ctaTitle",
+          "label": "Chamada final: título",
+          "type": "text",
+          "optional": true,
+          "help": "Entre *asteriscos* sai na cor de destaque."
+        },
+        {
+          "key": "ctaText",
+          "label": "Chamada final: texto",
+          "type": "text",
+          "optional": true
+        },
+        {
+          "key": "ctaButton",
+          "label": "Chamada final: botão",
+          "type": "text",
+          "optional": true
+        },
+        {
+          "key": "ctaLink",
+          "label": "Chamada final: link",
+          "type": "text",
+          "optional": true,
+          "help": "Ex.: /recursos, /recursos#site ou um endereço completo (https://...). Vazio: abre o WhatsApp da empresa."
+        },
+        {
+          "key": "ctaImage",
+          "label": "Chamada final: ilustração",
+          "type": "image",
+          "optional": true
+        },
+        {
+          "key": "about",
+          "label": "Sobre a empresa",
+          "type": "area"
+        },
+        {
+          "key": "columns",
+          "label": "Colunas de links",
+          "type": "items",
+          "min": 0,
+          "max": 3,
+          "itemTitle": "title",
+          "fields": [
+            {
+              "key": "title",
+              "label": "Título",
+              "type": "text"
+            },
+            {
+              "key": "links",
+              "label": "Links",
+              "type": "area",
+              "help": "Um por linha: Texto | link."
+            }
+          ],
+          "newItem": {
+            "title": "Nova coluna",
+            "links": "Início | /"
+          }
+        },
+        {
+          "key": "legal",
+          "label": "Links legais",
+          "type": "area",
+          "optional": true,
+          "help": "Um por linha: Texto | link. As preferências de cookies entram sozinhas."
+        },
+        {
+          "key": "note",
+          "label": "Linha legal",
+          "type": "text",
+          "optional": true
+        }
+      ]
+    }
+  ],
+  "sectionDefaults": {
+    "header": {
+      "topbar": "",
+      "topbarRight": "",
+      "logoImage": "",
+      "logoLight": "",
+      "logo": "{empresa}",
+      "icon": "",
+      "shareImage": "",
+      "menu": [
+        {
+          "label": "Como funciona",
+          "link": "/como-funciona"
+        },
+        {
+          "label": "Recursos",
+          "link": "/recursos"
+        },
+        {
+          "label": "Blog",
+          "link": "/blog"
+        },
+        {
+          "label": "Fale conosco",
+          "link": "/fale-conosco"
+        }
+      ],
+      "loginLabel": "",
+      "loginLink": "",
+      "button": "Contratar",
+      "link": "/contrate",
+      "utmSource": ""
+    },
+    "hero": {
+      "eyebrow": "Sistema online",
+      "title": "O dia a dia da empresa, *num lugar só.*",
+      "text": "Cadastros, agenda e site trabalhando juntos, no computador e no celular.",
+      "button": "Ver os planos",
+      "link": "/contrate",
+      "button2": "Falar no WhatsApp",
+      "link2": "",
+      "facts": "Site próprio | globo\nAgenda da equipe | agenda\nDados protegidos | escudo",
+      "image": "/_template/img/orla-predios.webp",
+      "imageAlt": "Prédios à beira-mar saindo de um arco"
+    },
+    "pagehead": {
+      "title": "Título da página",
+      "text": "",
+      "button": "",
+      "link": "",
+      "links": ""
+    },
+    "showcase": {
+      "anchor": "recursos",
+      "title": "Tudo o que a equipe precisa",
+      "text": "Do primeiro contato ao atendimento.",
+      "items": [
+        {
+          "icon": "globo",
+          "title": "Site da empresa",
+          "text": "O que você cadastra aparece no site.",
+          "image": "/_template/img/deck.webp",
+          "logo": "",
+          "cardTitle": "Publicado",
+          "cardText": "atualizado pelo painel",
+          "cardButton": ""
+        },
+        {
+          "icon": "agenda",
+          "title": "Agenda da equipe",
+          "text": "Cada pessoa com os próprios horários.",
+          "image": "/_template/img/varanda.webp",
+          "logo": "",
+          "cardTitle": "Visita marcada",
+          "cardText": "Sábado, 10h00",
+          "cardButton": "Ver"
+        },
+        {
+          "icon": "pessoas",
+          "title": "Clientes",
+          "text": "Os contatos que chegam ficam registrados.",
+          "image": "/_template/img/amanhecer.webp",
+          "logo": "",
+          "cardTitle": "Novo contato",
+          "cardText": "veio pelo site",
+          "cardButton": "Abrir"
+        }
+      ],
+      "more": [],
+      "button": "Ver todos os recursos",
+      "link": "/recursos"
+    },
+    "steps": {
+      "anchor": "como",
+      "title": "Comece em três passos",
+      "text": "",
+      "items": [
+        {
+          "icon": "usuario",
+          "title": "Crie a conta",
+          "text": "Faça o cadastro e aceite os termos."
+        },
+        {
+          "icon": "casa",
+          "title": "Faça os cadastros",
+          "text": "Fotos, textos e a equipe."
+        },
+        {
+          "icon": "enviar",
+          "title": "Publique o site",
+          "text": "E comece a receber contatos."
+        }
+      ],
+      "button": "Ver como funciona",
+      "link": "/como-funciona"
+    },
+    "feature": {
+      "anchor": "",
+      "title": "Um recurso em detalhe",
+      "text": "",
+      "items": [
+        {
+          "title": "O que ele faz",
+          "text": "Explique em uma frase."
+        }
+      ],
+      "visual": "site",
+      "image": "",
+      "side": "direita",
+      "button": "",
+      "link": ""
+    },
+    "columns": {
+      "anchor": "",
+      "title": "O que você precisa ter",
+      "text": "",
+      "items": [
+        {
+          "icon": "contrato",
+          "title": "CNPJ ou CPF",
+          "text": "Para o cadastro e o contrato."
+        },
+        {
+          "icon": "casa",
+          "title": "Fotos e textos",
+          "text": "O que vai aparecer no site."
+        },
+        {
+          "icon": "chat",
+          "title": "Um WhatsApp",
+          "text": "Para receber os contatos."
+        }
+      ],
+      "tone": "claro"
+    },
+    "network": {
+      "anchor": "",
+      "title": "Um destaque",
+      "text": "Conte aqui uma novidade ou parceria.",
+      "button": "",
+      "link": "",
+      "image": "/_template/img/varanda.webp",
+      "logo": "",
+      "caption": ""
+    },
+    "faq": {
+      "anchor": "duvidas",
+      "title": "Perguntas frequentes",
+      "text": "",
+      "items": [
+        {
+          "q": "Preciso instalar alguma coisa?",
+          "a": "Não. O painel abre no navegador, no computador ou no celular."
+        },
+        {
+          "q": "Posso usar o meu domínio?",
+          "a": "Sim. O site também pode ficar num endereço da plataforma."
+        }
+      ]
+    },
+    "posts": {
+      "title": "Do blog",
+      "text": ""
+    },
+    "plans": {
+      "anchor": "planos",
+      "title": "Planos",
+      "text": "",
+      "apiBase": "",
+      "module": "",
+      "signup": "/contrate",
+      "names": "",
+      "emptyText": "Fale com a gente para receber o valor do plano e criar a sua conta.",
+      "emptyLink": ""
+    },
+    "signup": {
+      "anchor": "",
+      "title": "Crie a sua conta",
+      "text": "Escolha o plano, informe os dados e aceite o contrato.",
+      "apiBase": "",
+      "modules": "",
+      "names": "",
+      "doneTitle": "Conta *criada.*",
+      "paidText": "Assim que o pagamento for confirmado, o acesso chega no seu e-mail.",
+      "doneText": "O convite de acesso foi enviado para o seu e-mail. Abra a mensagem e crie a senha.",
+      "button": "Voltar ao início",
+      "link": "/",
+      "emptyText": "Fale com a gente para receber o valor do plano e criar a sua conta.",
+      "emptyLink": ""
+    },
+    "contact": {
+      "title": "Escolha o canal",
+      "text": "",
+      "message": "Olá! Vim pelo site.",
+      "supportTitle": "",
+      "supportText": "",
+      "supportLink": "",
+      "formTitle": "Mande uma mensagem",
+      "formTopicsLabel": "Assunto",
+      "formTopics": "Quero contratar\nTenho uma dúvida",
+      "formSegments": "",
+      "formIntro": "Olá! Vim pelo site.",
+      "formConsent": "Concordo com o uso dos meus dados para o contato.",
+      "formButton": "Enviar mensagem"
+    },
+    "text": {
+      "anchor": "",
+      "title": "Título",
+      "text": "Escreva o texto aqui."
+    },
+    "document": {
+      "anchor": "",
+      "contract": "",
+      "title": "",
+      "version": "sim"
+    },
+    "footer": {
+      "ctaTitle": "Pronto para começar?",
+      "ctaText": "Crie a conta e publique o site.",
+      "ctaButton": "Criar conta",
+      "ctaLink": "/contrate",
+      "ctaImage": "/_template/img/orla-predios.webp",
+      "about": "Um sistema online para a sua empresa.",
+      "columns": [
+        {
+          "title": "Conheça",
+          "links": "Como funciona | /como-funciona\nRecursos | /recursos\nBlog | /blog"
+        },
+        {
+          "title": "Comece",
+          "links": "Contratar | /contrate\nFale conosco | /fale-conosco"
+        }
+      ],
+      "legal": "",
+      "note": ""
+    }
+  },
+  "defaults": {
+    "theme": {
+      "palette": "framboesa",
+      "fonts": "jakarta"
+    },
+    "pages": [
+      {
+        "title": "Início",
+        "slug": "/",
+        "menu": false,
+        "seoTitle": "",
+        "seoDescription": "",
+        "sections": [
+          "hero",
+          "showcase",
+          "steps",
+          "plans",
+          "faq",
+          "posts"
+        ]
+      },
+      {
+        "title": "Como funciona",
+        "slug": "/como-funciona",
+        "menu": false,
+        "seoTitle": "",
+        "seoDescription": "",
+        "sections": [
+          {
+            "type": "pagehead",
+            "props": {
+              "title": "Da conta criada ao *site no ar*",
+              "text": "Veja o caminho completo."
+            }
+          },
+          {
+            "type": "steps",
+            "props": {
+              "button": ""
+            }
+          },
+          "columns",
+          "faq"
+        ]
+      },
+      {
+        "title": "Recursos",
+        "slug": "/recursos",
+        "menu": false,
+        "seoTitle": "",
+        "seoDescription": "",
+        "sections": [
+          {
+            "type": "pagehead",
+            "props": {
+              "title": "Tudo o que o sistema *faz*",
+              "text": "Os recursos, um por um."
+            }
+          },
+          {
+            "type": "feature",
+            "props": {
+              "title": "Site da empresa",
+              "items": [
+                {
+                  "title": "Páginas editáveis",
+                  "text": "Troque textos e fotos na própria página."
+                },
+                {
+                  "title": "Domínio próprio",
+                  "text": "O endereço da sua empresa."
+                }
+              ]
+            }
+          },
+          {
+            "type": "feature",
+            "props": {
+              "title": "Agenda da equipe",
+              "side": "esquerda",
+              "visual": "agenda",
+              "items": [
+                {
+                  "title": "Horários por pessoa",
+                  "text": "Cada uma com a própria agenda."
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "title": "Contrate",
+        "slug": "/contrate",
+        "menu": false,
+        "seoTitle": "",
+        "seoDescription": "",
+        "sections": [
+          "signup"
+        ]
+      },
+      {
+        "title": "Fale conosco",
+        "slug": "/fale-conosco",
+        "menu": false,
+        "seoTitle": "",
+        "seoDescription": "",
+        "sections": [
+          {
+            "type": "pagehead",
+            "props": {
+              "title": "Fale *com a gente*",
+              "text": "Dúvidas, contratação ou ajuda para começar."
+            }
+          },
+          "contact"
+        ]
+      }
+    ]
+  },
+  "variableKeys": [
+    "empresa",
+    "whatsapp",
+    "telefone",
+    "email",
+    "endereco",
+    "instagram"
+  ],
+  "variables": "Os textos aceitam {empresa}, {whatsapp}, {telefone}, {email}, {endereco} e {instagram} (de Loja › Contatos do site). Nos títulos, o que estiver entre *asteriscos* sai na cor de destaque. Os planos e a contratação vêm da plataforma. Os formulários não guardam nada: abrem o WhatsApp (ou o e-mail) com a mensagem pronta."
+}
